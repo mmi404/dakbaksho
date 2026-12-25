@@ -16,6 +16,7 @@ import android.view.inputmethod.EditorInfo;
 import android.widget.EditText;
 import android.widget.HorizontalScrollView;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -23,10 +24,9 @@ import java.io.IOException;
 import java.time.LocalDate;
 import java.time.ZoneId;
 
-/** A sheet of paper, a signature, a choice of handwriting and a date. */
+/** A sheet of paper, a signature and a choice of handwriting. Sealing it asks for the day. */
 public final class WriteActivity extends Activity {
     private EditText body, name;
-    private TextView date;
     private LinearLayout hands;
     private LocalDate due;
     private int latin, bangla;
@@ -48,17 +48,8 @@ public final class WriteActivity extends Activity {
 
         LinearLayout top = row();
         top.setPadding(dp(16), dp(6), dp(12), dp(6));
-        LinearLayout when = new LinearLayout(this);
-        when.setOrientation(LinearLayout.VERTICAL);
-        when.setMinimumHeight(dp(48));
-        when.setGravity(Gravity.CENTER_VERTICAL);
-        when.addView(Ui.text(this, getString(R.string.opens_on), 13, Ui.MUTED, null));
-        date = Ui.text(this, "", 18, Ui.BOX, Ui.MEDIUM);
-        date.getPaint().setUnderlineText(true);
-        when.addView(date);
-        when.setAccessibilityDelegate(Ui.BUTTON);
-        when.setOnClickListener(v -> pickDate());
-        top.addView(when, new LinearLayout.LayoutParams(0, -2, 1));
+        top.addView(Ui.text(this, getString(R.string.write), 18, Ui.BLACK, Ui.MEDIUM),
+                new LinearLayout.LayoutParams(0, -2, 1));
         top.addView(Ui.button(this, R.string.seal, Ui.BOX, 0xFFFFFFFF, this::seal));
         root.addView(top);
         root.addView(rule());
@@ -149,7 +140,6 @@ public final class WriteActivity extends Activity {
     }
 
     private void refresh() {
-        date.setText(Ui.date(this, due));
         body.setTypeface(Fonts.pair(this, latin, bangla, body.getText()));
         Typeface sign = Fonts.pair(this, latin, bangla, name.getText());
         name.setTypeface(sign);
@@ -164,10 +154,10 @@ public final class WriteActivity extends Activity {
         }
     }
 
-    private void pickDate() {
+    private void pickDate(Runnable then) {
         DatePickerDialog d = new DatePickerDialog(this, (v, y, m, day) -> {
             due = LocalDate.of(y, m + 1, day);
-            refresh();
+            then.run();
         }, due.getYear(), due.getMonthValue() - 1, due.getDayOfMonth());
         d.getDatePicker().setMinDate(LocalDate.now().plusDays(1)
                 .atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli());
@@ -184,15 +174,73 @@ public final class WriteActivity extends Activity {
             nudge(name, R.string.need_name);
             return;
         }
+        askDay(who);
+    }
+
+    /** The last step: which day the letter opens. */
+    private void askDay(String who) {
+        LocalDate today = LocalDate.now();
         // The draft may have been left open past midnight.
-        if (!due.isAfter(LocalDate.now())) {
-            due = LocalDate.now().plusDays(1);
-            refresh();
-        }
-        new AlertDialog.Builder(this).setTitle(R.string.seal_title)
-                .setMessage(getString(R.string.seal_text, Ui.date(this, due), who))
+        if (!due.isAfter(today)) due = today.plusDays(1);
+
+        LinearLayout col = new LinearLayout(this);
+        col.setOrientation(LinearLayout.VERTICAL);
+        col.setPadding(dp(12), dp(12), dp(12), 0);
+        LinearLayout days = new LinearLayout(this);
+        days.setOrientation(LinearLayout.VERTICAL);
+        col.addView(days);
+        TextView note = Ui.text(this, "", 15, Ui.MUTED, null);
+        note.setPadding(dp(12), dp(12), dp(12), dp(4));
+        note.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+        col.addView(note);
+
+        int[] names = {R.string.day_new_year, R.string.day_month, R.string.day_half, R.string.day_year};
+        LocalDate[] dates = {LocalDate.of(today.getYear() + 1, 1, 1),
+                today.plusMonths(1), today.plusMonths(6), today.plusYears(1)};
+        Runnable[] show = new Runnable[1];
+        show[0] = () -> {
+            days.removeAllViews();
+            boolean listed = false;
+            for (int i = 0; i < names.length; i++) {
+                LocalDate d = dates[i];
+                boolean on = !listed && d.equals(due);
+                listed |= on;
+                days.addView(day(names[i], Ui.date(this, d), on, () -> {
+                    due = d;
+                    show[0].run();
+                }));
+            }
+            days.addView(day(R.string.day_other, listed ? getString(R.string.calendar) : Ui.date(this, due),
+                    !listed, () -> pickDate(show[0])));
+            note.setText(getString(R.string.seal_text, Ui.date(this, due), who));
+        };
+        show[0].run();
+
+        ScrollView scroll = new ScrollView(this);
+        scroll.addView(col);
+        new AlertDialog.Builder(this).setTitle(R.string.seal_title).setView(scroll)
                 .setNegativeButton(R.string.keep_writing, null)
-                .setPositiveButton(R.string.seal, (d, w) -> post(who)).show();
+                .setPositiveButton(R.string.seal, (d, w) -> {
+                    if (due.isAfter(LocalDate.now())) post(who);
+                    else askDay(who);
+                }).show();
+    }
+
+    private View day(int label, String when, boolean on, Runnable tap) {
+        LinearLayout r = row();
+        r.setMinimumHeight(dp(52));
+        r.setPadding(dp(12), dp(6), dp(12), dp(6));
+        r.addView(Ui.text(this, getString(label), 16, Ui.BLACK, on ? Ui.MEDIUM : null),
+                new LinearLayout.LayoutParams(0, -2, 1));
+        r.addView(Ui.text(this, when, 15, on ? Ui.BOX : Ui.MUTED, on ? Ui.MEDIUM : null));
+        GradientDrawable g = new GradientDrawable();
+        g.setColor(on ? 0xFFDCE8F6 : 0);
+        g.setCornerRadius(dp(4));
+        r.setBackground(g);
+        r.setSelected(on);
+        r.setAccessibilityDelegate(Ui.BUTTON);
+        r.setOnClickListener(v -> tap.run());
+        return r;
     }
 
     private void nudge(EditText field, int why) {

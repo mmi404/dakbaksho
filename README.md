@@ -17,7 +17,8 @@ Made for the new year: tell the person you'll be next January what you hope to h
 ## How it works
 
 1. Tap **+** and write. Choose from four English and four Bangla fonts, mostly handwriting.
-2. Pick a day, sign it with a name, and seal it. You can't read, change or delete it until that day.
+2. Sign it with a name and tap **Seal**. Then choose when it opens: New Year, in a month, six months, a year, or any day
+   on the calendar. You can't read, change or delete it until that day.
 3. At 9 am on the day, the letter fills the lock screen. There's no need to open the app.
 4. Write the name you signed with. The envelope opens, and the letter stays in your list.
 

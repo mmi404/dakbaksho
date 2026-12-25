@@ -10,11 +10,16 @@
     <string name="hint_body">Dear me,</string>
     <string name="hint_name">Your name</string>
     <string name="from">From</string>
-    <string name="opens_on">Opens on</string>
     <string name="seal">Seal</string>
     <string name="need_body">Write something first</string>
     <string name="need_name">Sign it with your name. You will need the name to open it</string>
-    <string name="seal_title">Seal this letter?</string>
+    <string name="seal_title">When should it open?</string>
+    <string name="day_new_year">New Year</string>
+    <string name="day_month">In a month</string>
+    <string name="day_half">In six months</string>
+    <string name="day_year">In a year</string>
+    <string name="day_other">Another day</string>
+    <string name="calendar">Calendar</string>
     <string name="seal_text">You can\'t read or change it until %1$s. On that day, write “%2$s” to open it.</string>
     <string name="keep_writing">Keep writing</string>
     <string name="sample_latin" translatable="false">Dear me</string>
