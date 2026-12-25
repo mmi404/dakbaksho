@@ -19,7 +19,7 @@ const whole = (n, max) => Number.isInteger(n) && n >= 0 && n <= max;
 
 export default {
   async fetch(request, env) {
-    const counter = env.COUNTER.getByName("all");
+    const counter = env.COUNTER.getByName("world");
 
     if (request.method === "GET" || request.method === "HEAD") {
       // Everything but the numbers is the landing page in public/.
