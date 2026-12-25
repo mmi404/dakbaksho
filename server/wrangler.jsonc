@@ -1,0 +1,13 @@
+{
+  "name": "dakbaksho-count",
+  "main": "worker.js",
+  "compatibility_date": "2026-01-01",
+  // Change this to a domain of yours, or remove both lines to use a free workers.dev address.
+  "routes": [{ "pattern": "dakbaksho.mmi404.com", "custom_domain": true }],
+  "workers_dev": false,
+  "assets": { "directory": "public", "binding": "ASSETS", "run_worker_first": ["/", "/count"] },
+  "observability": { "enabled": false },
+  "durable_objects": { "bindings": [{ "name": "COUNTER", "class_name": "Counter" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Counter"] }],
+  "ratelimits": [{ "name": "LIMIT", "namespace_id": "2027", "simple": { "limit": 100, "period": 60 } }]
+}

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ডাকবাক্স</string>
+
+    <string name="write">চিঠি লিখি</string>
+    <string name="arrived">চিঠি এসেছে, খুলতে চাপো</string>
+    <string name="sealed_until">%s পর্যন্ত বন্ধ</string>
+
+    <string name="hint_body">প্রিয় আমি,</string>
+    <string name="hint_name">তোমার নাম</string>
+    <string name="from">ইতি</string>
+    <string name="opens_on">খুলবে</string>
+    <string name="seal">খামে ভরো</string>
+    <string name="need_body">আগে কিছু লেখো</string>
+    <string name="need_name">নিচে নাম লেখো। চিঠি খুলতে এই নামটাই লাগবে</string>
+    <string name="seal_title">চিঠিটা খামে ভরে ফেলবে?</string>
+    <string name="seal_text">%1$s পর্যন্ত আর পড়া বা বদলানো যাবে না। সেদিন “%2$s” লিখে চিঠিটা খুলবে।</string>
+    <string name="keep_writing">আরেকটু লিখি</string>
+    <string name="hand">হাতের লেখা %d</string>
+
+    <string name="setup_title">চিঠি যেন ঠিকঠাক পৌঁছায়</string>
+    <string name="setup_intro">ফোনে এগুলোর অনুমতি না থাকলে চিঠি সময়মতো সামনে নাও আসতে পারে।</string>
+    <string name="allow_notify">নোটিফিকেশন</string>
+    <string name="why_notify">এটা ছাড়া চিঠি তোমার কাছে পৌঁছাবে না।</string>
+    <string name="allow_full">লক স্ক্রিনে দেখানো</string>
+    <string name="why_full">ফোন লক থাকলে চিঠি পুরো পর্দা জুড়ে আসবে।</string>
+    <string name="allow_over">অন্য অ্যাপের ওপরে খোলা</string>
+    <string name="why_over">ফোন ব্যবহারের সময়ও চিঠি নিজে থেকে খুলবে।</string>
+    <string name="setup_over_help">সুইচ কাজ না করলে: ডাকবাক্সের App info খুলে ⋮ চেপে “Allow restricted settings” দাও।</string>
+    <string name="allow_unused">মাসের পর মাস অপেক্ষা</string>
+    <string name="why_unused">অনেক দিন না খুললে অ্যান্ড্রয়েড অ্যাপকে ঘুম পাড়িয়ে দেয়, চিঠিও আর আসে না। “Pause app activity if unused” বা “Remove permissions if app is unused” বন্ধ করো।</string>
+    <string name="allow_battery">ব্যাকগ্রাউন্ডে চলা</string>
+    <string name="why_battery">ব্যাটারি বাঁচাতে গিয়ে ফোন যেন চিঠি আটকে না দেয়।</string>
+    <string name="allow_autostart">Autostart</string>
+    <string name="why_autostart">এই ফোন ব্যাকগ্রাউন্ডের অ্যাপ বন্ধ করে দেয়। ডাকবাক্সের Autostart চালু করো।</string>
+    <string name="allow">অনুমতি দাও</string>
+    <string name="on">✓ চালু</string>
+    <string name="opened">খোলা হয়েছে</string>
+    <string name="setup_done">হয়ে গেছে</string>
+    <plurals name="setup_left">
+        <item quantity="one">চিঠি যেন সামনে আসে, আরও %sটা অনুমতি দাও</item>
+        <item quantity="other">চিঠি যেন সামনে আসে, আরও %sটা অনুমতি দাও</item>
+    </plurals>
+
+    <string name="channel_new">নতুন চিঠি</string>
+    <string name="channel_waiting">না-খোলা চিঠি</string>
+    <string name="you_have_letter">তোমার একটা চিঠি এসেছে</string>
+    <string name="from_name">পাঠিয়েছে %s</string>
+    <string name="written_on">লেখা হয়েছিল %s</string>
+    <string name="write_name">খুলতে তোমার নাম লেখো</string>
+    <string name="wrong_name">চিঠিতে এই নাম লেখা নেই</string>
+    <string name="put_away">ভাঁজ করে রাখি</string>
+    <string name="throw_away">ফেলে দাও</string>
+    <string name="throw_title">চিঠিটা ফেলে দেবে?</string>
+    <string name="throw_text">পরে আর ফেরত পাওয়া যাবে না।</string>
+    <string name="keep">থাক</string>
+</resources>

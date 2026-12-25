@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Dakbaksho</string>
+    <string name="wordmark" translatable="false">ডাকবাক্স</string>
+
+    <string name="write">Write a letter</string>
+    <string name="arrived">Arrived. Tap to open</string>
+    <string name="sealed_until">Sealed until %s</string>
+
+    <string name="hint_body">Dear me,</string>
+    <string name="hint_name">Your name</string>
+    <string name="from">From</string>
+    <string name="opens_on">Opens on</string>
+    <string name="seal">Seal</string>
+    <string name="need_body">Write something first</string>
+    <string name="need_name">Sign it with your name. You will need the name to open it</string>
+    <string name="seal_title">Seal this letter?</string>
+    <string name="seal_text">You can\'t read or change it until %1$s. On that day, write “%2$s” to open it.</string>
+    <string name="keep_writing">Keep writing</string>
+    <string name="sample_latin" translatable="false">Dear me</string>
+    <string name="sample_bangla" translatable="false">প্রিয় আমি</string>
+    <string name="hand">Handwriting %d</string>
+
+    <string name="setup_title">So the letter can reach you</string>
+    <string name="setup_intro">Your phone needs to allow these, or a letter may not pop up on its day.</string>
+    <string name="allow_notify">Notifications</string>
+    <string name="why_notify">Without this, letters can\'t reach you.</string>
+    <string name="allow_full">Show on the lock screen</string>
+    <string name="why_full">The letter fills the screen when the phone is locked.</string>
+    <string name="allow_over">Open over other apps</string>
+    <string name="why_over">The letter opens by itself while you\'re using the phone.</string>
+    <string name="setup_over_help">If the switch is greyed out: open App info for Dakbaksho, tap ⋮, then “Allow restricted settings”.</string>
+    <string name="allow_unused">Wait for months</string>
+    <string name="why_unused">Android puts unused apps to sleep, and their letters with them. Turn off “Pause app activity if unused” or “Remove permissions if app is unused”.</string>
+    <string name="allow_battery">Run in the background</string>
+    <string name="why_battery">Keeps battery saving from stopping the letter.</string>
+    <string name="allow_autostart">Autostart</string>
+    <string name="why_autostart">This phone stops apps in the background. Turn on Autostart for Dakbaksho.</string>
+    <string name="allow">Allow</string>
+    <string name="on">✓ On</string>
+    <string name="opened">Opened</string>
+    <string name="setup_done">Done</string>
+    <plurals name="setup_left">
+        <item quantity="one">%s more thing to allow, so your letters can pop up</item>
+        <item quantity="other">%s more things to allow, so your letters can pop up</item>
+    </plurals>
+
+    <string name="channel_new">Letter delivery</string>
+    <string name="channel_waiting">Unopened letters</string>
+    <string name="you_have_letter">You have a letter</string>
+    <string name="from_name">From %s</string>
+    <string name="written_on">Written %s</string>
+    <string name="write_name">Write your name to open it</string>
+    <string name="wrong_name">That isn\'t the name on this letter</string>
+    <string name="put_away">Fold it away</string>
+    <string name="throw_away">Throw away</string>
+    <string name="throw_title">Throw this letter away?</string>
+    <string name="throw_text">It can\'t be brought back.</string>
+    <string name="keep">Keep it</string>
+</resources>
