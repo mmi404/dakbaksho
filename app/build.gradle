@@ -1,7 +1,9 @@
 plugins { id 'com.android.application' }
 
 def keys = new Properties()
-def keyFile = rootProject.file('keystore.properties')
+// plan/ is private and never in git. The key itself sits next to this file.
+def keyFile = ['plan/keystore.properties', 'keystore.properties'].collect { rootProject.file(it) }.find { it.exists() }
+        ?: rootProject.file('keystore.properties')
 if (keyFile.exists()) keyFile.withInputStream { keys.load(it) }
 
 android {
@@ -18,7 +20,7 @@ android {
     buildFeatures { buildConfig true }
     signingConfigs {
         if (keyFile.exists()) release {
-            storeFile rootProject.file(keys['storeFile'])
+            storeFile new File(keyFile.parentFile, keys['storeFile'])
             storePassword keys['storePassword']
             keyAlias keys['keyAlias']
             keyPassword keys['keyPassword']
