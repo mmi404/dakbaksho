@@ -41,9 +41,12 @@ h2{font:400 clamp(34px,4.6vw,54px)/1.25 Sign,serif;text-wrap:balance}
 .face .fine{font-size:16px;margin:16px 0 0}
 .mouth{border:0;padding:0;background:none;width:100%;font:inherit;color:inherit;cursor:pointer;display:block}
 .mouth svg{width:100%;overflow:visible}
-.plate{background:var(--iron);border:2px solid #0009;border-radius:4px;box-shadow:inset 0 0 0 3px var(--iron),inset 0 0 0 4.5px #f7f4ec88;padding:20px 26px;margin:22px auto 0;max-width:380px}
-.plate div:not([hidden]){display:flex;justify-content:space-between;align-items:baseline;gap:16px;font:400 23px/1.6 Sign,serif}
-.plate b{font-weight:400;font-variant-numeric:tabular-nums}
+.plate{background:var(--iron);border:2px solid #0009;border-radius:4px;box-shadow:inset 0 0 0 3px var(--iron),inset 0 0 0 4.5px #f7f4ec88;padding:20px 26px;margin:22px auto 0;max-width:420px}
+.tally{display:grid;grid-template-columns:1fr 1fr;text-align:center}
+.face .tally p{margin:0;font:400 21px/1.35 Sign,serif}
+.tally p+p{border-left:1.5px solid #f7f4ec44}
+.tally b{display:block;font-weight:400;font-size:52px;line-height:1.2;color:var(--env)}
+.hours{border-top:1.5px solid #f7f4ec44;margin-top:14px;padding-top:12px;text-align:center;font:400 21px/1.35 Sign,serif}
 .env{animation:drop 2.4s .5s cubic-bezier(.5,0,.3,1) both}
 @keyframes drop{0%{transform:translateY(-14px)}25%{transform:translateY(-22px)}100%{transform:translateY(48px)}}
 .base{height:44px;background:linear-gradient(#0b0908,#2d2725 30%,var(--iron))}
@@ -112,9 +115,11 @@ footer span{margin-left:auto}
       <path d="M0 214h460v4q0 5-6 5H6q-6 0-6-5z" fill="#0005"/>
      </svg></button>
     <div class="plate">
-     <div><span lang="en">Post arrives</span><span lang="bn">চিঠি আসে</span><b><span lang="en">9:00 am</span><span lang="bn">সকাল ৯:০০</span></b></div>
-     <div data-row="letters" hidden><span lang="en">Letters sealed</span><span lang="bn">চিঠি জমা</span><b></b></div>
-     <div data-row="users" hidden><span lang="en">People writing</span><span lang="bn">লিখছেন</span><b></b></div>
+     <div class="tally" aria-live="polite">
+      <p><b data-n="letters">–</b><span lang="en" data-one="letter sealed" data-many="letters sealed">letters sealed</span><span lang="bn">চিঠি জমা পড়েছে</span></p>
+      <p><b data-n="users">–</b><span lang="en" data-one="person writing" data-many="people writing">people writing</span><span lang="bn">জন লিখছেন</span></p>
+     </div>
+     <div class="hours"><span lang="en">Post arrives at 9:00 am</span><span lang="bn">চিঠি আসে সকাল ৯:০০টায়</span></div>
     </div>
    </div>
   </div>
@@ -145,11 +150,11 @@ footer span{margin-left:auto}
 </section>
 </main>
 
-<footer><div class="in"><a href="https://github.com/mmi404/dakbaksho"><span class="both" style="margin:0">GitHub</span></a><a href="https://github.com/mmi404/dakbaksho/blob/main/LICENSE">GPL-3.0</a><span><span lang="en" style="margin:0">Happy new year.</span><span lang="bn" style="margin:0">নতুন বছরের শুভেচ্ছা।</span></span></div></footer>
+<footer><div class="in"><a href="https://github.com/mmi404/dakbaksho"><span class="both" style="margin:0">GitHub</span></a><a href="https://github.com/mmi404/dakbaksho/blob/main/LICENSE">GPL-3.0</a><a href="https://www.mmi404.com">www.mmi404.com</a><span><span lang="en" style="margin:0">Happy new year.</span><span lang="bn" style="margin:0">নতুন বছরের শুভেচ্ছা।</span></span></div></footer>
 
 <script>
 const root=document.documentElement,env=document.getElementById('env');let n;
-function show(){for(const k in n){const r=document.querySelector(`[data-row=${k}]`);if(!r||!n[k])continue;r.hidden=false;r.lastElementChild.textContent=n[k].toLocaleString(root.lang=='bn'?'bn-BD':'en')}}
+function show(){if(n)document.querySelectorAll('[data-n]').forEach(b=>{const v=n[b.dataset.n],l=b.nextElementSibling;b.textContent=v.toLocaleString(root.lang=='bn'?'bn-BD':'en');l.textContent=v==1?l.dataset.one:l.dataset.many})}
 document.getElementById('lang').onclick=()=>{root.lang=localStorage.lang=root.lang=='bn'?'en':'bn';show()};
 document.getElementById('mouth').onclick=()=>env.getAnimations().forEach(a=>{a.cancel();a.play()});
 fetch('/count').then(r=>r.json()).then(c=>{n=c;show()}).catch(()=>{});
