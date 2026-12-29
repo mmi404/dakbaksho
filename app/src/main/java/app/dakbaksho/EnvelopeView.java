@@ -11,6 +11,7 @@ import android.view.View;
 
 /** The yellow post-office envelope. Front: name, date, stamp. Back: a flap that opens. */
 final class EnvelopeView extends View {
+    private static final PostBox ICON = new PostBox();
     private final TextPaint text = new TextPaint(Paint.ANTI_ALIAS_FLAG);
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Path path = new Path();
@@ -55,9 +56,30 @@ final class EnvelopeView extends View {
 
         // Stamp: a post box on white paper with a perforated edge.
         float sh = Math.min(h - 20 * d, 62 * d), sw = sh * .78f, sx = w - sw - 12 * d, sy = 10 * d;
-        paint.setColor(Ui.ENAMEL);
+        stamp(c, paint, path, sx, sy, sh, d, Ui.ENAMEL, Ui.ENVELOPE);
+        paint.setStyle(Paint.Style.FILL);
+
+        float scale = getResources().getDisplayMetrics().scaledDensity;
+        float left = 16 * d, room = sx - left - sh * .95f;
+        text.setTypeface(hand);
+        text.setTextSize((h > 120 * d ? 34 : 26) * scale);
+        text.setColor(Ui.INK);
+        c.drawText(TextUtils.ellipsize(title, text, room, TextUtils.TruncateAt.END).toString(),
+                left, h > 120 * d ? h * .6f : h * .48f, text);
+        text.setTypeface(Typeface.DEFAULT);
+        text.setTextSize(13 * scale);
+        text.setColor(Ui.BLACK);
+        c.drawText(TextUtils.ellipsize(note, text, sx - left - 6 * d + (h > 120 * d ? sw : 0),
+                TextUtils.TruncateAt.END).toString(), left, h - 16 * d, text);
+    }
+
+    /** @param under the colour of the envelope, which shows through the perforation */
+    static void stamp(Canvas c, Paint paint, Path path, float sx, float sy, float sh, float d,
+                      int paper, int under) {
+        float sw = sh * .78f;
+        paint.setColor(paper);
         c.drawRect(sx, sy, sx + sw, sy + sh, paint);
-        paint.setColor(Ui.ENVELOPE);
+        paint.setColor(under);
         float r = sh / 26;
         for (float i = 0; i <= 9; i++) {
             c.drawCircle(sx + sw * i / 9, sy, r, paint);
@@ -65,14 +87,7 @@ final class EnvelopeView extends View {
             c.drawCircle(sx, sy + sh * i / 9, r, paint);
             c.drawCircle(sx + sw, sy + sh * i / 9, r, paint);
         }
-        float bl = sx + sw * .3f, br = sx + sw * .7f, neck = sy + sh * .34f, foot = sy + sh * .84f;
-        paint.setColor(Ui.BOX);
-        c.drawArc(bl, sy + sh * .16f, br, neck + sh * .18f, 180, 180, true, paint);
-        c.drawRect(bl, neck, br, foot, paint);
-        paint.setColor(Ui.IRON);
-        c.drawRect(bl - sw * .05f, neck - sh * .02f, br + sw * .05f, neck + sh * .02f, paint);
-        c.drawRect(bl - sw * .07f, foot - sh * .03f, br + sw * .07f, foot + sh * .03f, paint);
-        c.drawRect(bl + sw * .07f, sy + sh * .45f, br - sw * .07f, sy + sh * .5f, paint);
+        ICON.small(c, sx + sw / 2, sy + sh * .87f, sh * .74f);
 
         paint.setStyle(Paint.Style.STROKE);
         paint.setStrokeWidth(1.4f * d);
@@ -89,19 +104,6 @@ final class EnvelopeView extends View {
             c.drawPath(path, paint);
         }
         paint.setStyle(Paint.Style.FILL);
-
-        float scale = getResources().getDisplayMetrics().scaledDensity;
-        float left = 16 * d, room = sx - left - sh * .95f;
-        text.setTypeface(hand);
-        text.setTextSize((h > 120 * d ? 34 : 26) * scale);
-        text.setColor(Ui.INK);
-        c.drawText(TextUtils.ellipsize(title, text, room, TextUtils.TruncateAt.END).toString(),
-                left, h > 120 * d ? h * .6f : h * .48f, text);
-        text.setTypeface(Typeface.DEFAULT);
-        text.setTextSize(13 * scale);
-        text.setColor(Ui.BLACK);
-        c.drawText(TextUtils.ellipsize(note, text, sx - left - 6 * d + (h > 120 * d ? sw : 0),
-                TextUtils.TruncateAt.END).toString(), left, h - 16 * d, text);
     }
 
     private void back(Canvas c, float flap, float rise) {

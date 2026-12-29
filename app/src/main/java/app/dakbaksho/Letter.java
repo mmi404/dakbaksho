@@ -69,21 +69,36 @@ final class Letter {
 
     static Letter get(Context c, int id) {
         try {
-            JSONObject o = new JSONObject(new String(
-                    new AtomicFile(new File(dir(c), "" + id)).readFully(), StandardCharsets.UTF_8));
-            Letter l = new Letter();
+            Letter l = from(new JSONObject(new String(
+                    new AtomicFile(new File(dir(c), "" + id)).readFully(), StandardCharsets.UTF_8)));
             l.id = id;
-            l.name = o.getString("name");
-            l.body = o.getString("body");
-            l.latin = o.getInt("latin");
-            l.bangla = o.getInt("bangla");
-            l.written = LocalDate.parse(o.getString("written"));
-            l.due = LocalDate.parse(o.getString("due"));
-            l.state = o.getInt("state");
             return l;
         } catch (IOException | JSONException e) {
             return null;
         }
+    }
+
+    static Letter from(JSONObject o) throws JSONException {
+        Letter l = new Letter();
+        l.name = o.getString("name");
+        l.body = o.getString("body");
+        l.latin = o.getInt("latin");
+        l.bangla = o.getInt("bangla");
+        l.written = LocalDate.parse(o.getString("written"));
+        l.due = LocalDate.parse(o.getString("due"));
+        l.state = o.getInt("state");
+        return l;
+    }
+
+    JSONObject json() throws JSONException {
+        return new JSONObject().put("name", name).put("body", body)
+                .put("latin", latin).put("bangla", bangla)
+                .put("written", written.toString()).put("due", due.toString())
+                .put("state", state);
+    }
+
+    boolean sameAs(Letter o) {
+        return name.equals(o.name) && body.equals(o.body) && written.equals(o.written) && due.equals(o.due);
     }
 
     void save(Context c) throws IOException {
@@ -94,10 +109,7 @@ final class Letter {
         AtomicFile f = new AtomicFile(new File(dir(c), "" + id));
         FileOutputStream out = f.startWrite();
         try {
-            out.write(new JSONObject().put("name", name).put("body", body)
-                    .put("latin", latin).put("bangla", bangla)
-                    .put("written", written.toString()).put("due", due.toString())
-                    .put("state", state).toString().getBytes(StandardCharsets.UTF_8));
+            out.write(json().toString().getBytes(StandardCharsets.UTF_8));
             f.finishWrite(out);
         } catch (IOException | JSONException e) {
             f.failWrite(out);

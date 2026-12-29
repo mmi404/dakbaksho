@@ -8,7 +8,7 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 
 /**
- * The only thing that ever leaves the phone: {"users":1,"letters":2}, meaning "one more person,
+ * The only thing that ever goes to a server: {"users":1,"letters":2}, meaning "one more person,
  * two more letters". No id, no name, no date, no text. Unsent counts wait for a connection.
  */
 final class Count {

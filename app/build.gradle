@@ -13,8 +13,8 @@ android {
         applicationId 'app.dakbaksho'
         minSdk 26
         targetSdk 36
-        versionCode 3
-        versionName '1.2'
+        versionCode 4
+        versionName '1.3'
         buildConfigField 'String', 'COUNT_URL', "\"${keys['countUrl'] ?: countUrl}\""
     }
     buildFeatures { buildConfig true }
