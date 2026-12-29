@@ -11,8 +11,10 @@
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <!-- A letter may wait for a year, so battery saving must not stop it. -->
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
-    <!-- Two anonymous numbers, see Count.java. -->
+    <!-- Two anonymous numbers, see Count.java. Also moving letters to a new phone on the same Wi-Fi, see Pair.java. -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
 
     <!-- allowBackup is off so that letters are never copied to a cloud account. -->
     <application
@@ -41,6 +43,24 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity android:name=".SetupActivity" android:exported="false" />
+        <!-- Also opens a received file of letters. Phones know its type only as "some file". -->
+        <activity
+            android:name=".MoveActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation"
+            android:enableOnBackInvokedCallback="false"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter android:label="@string/open_file">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="content" android:mimeType="application/octet-stream" />
+            </intent-filter>
+        </activity>
+        <provider
+            android:name=".BagFile"
+            android:authorities="${applicationId}.file"
+            android:exported="false"
+            android:grantUriPermissions="true" />
         <activity
             android:name=".LetterActivity"
             android:excludeFromRecents="true"

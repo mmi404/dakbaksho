@@ -11,6 +11,7 @@ import android.view.animation.AccelerateInterpolator;
 /** The black collar of the post box. A sealed letter slides up under it from the page below. */
 final class SlotView extends View {
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final PostBox box = new PostBox();
     private float drop = 1;
 
     SlotView(Context c) {
@@ -45,8 +46,7 @@ final class SlotView extends View {
             c.drawRect(x, top, x + ew, top + eh, paint);
             paint.setColor(Ui.ENAMEL);
             c.drawRect(x + ew - 42 * d, top + 10 * d, x + ew - 12 * d, top + 48 * d, paint);
-            paint.setColor(Ui.BOX);
-            c.drawRect(x + ew - 38 * d, top + 14 * d, x + ew - 16 * d, top + 44 * d, paint);
+            box.small(c, x + ew - 27 * d, top + 44 * d, 30 * d);
             paint.setColor(Ui.INK);
             c.drawRect(x + 18 * d, top + eh * .6f, x + ew * .5f, top + eh * .6f + 2 * d, paint);
             c.drawRect(x + 18 * d, top + eh * .75f, x + ew * .36f, top + eh * .75f + 2 * d, paint);

@@ -13,6 +13,7 @@ import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.PopupMenu;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -40,6 +41,25 @@ public final class HomeActivity extends Activity {
         mark.setGravity(Gravity.CENTER);
         mark.setPadding(0, dp(10), 0, dp(12));
         head.addView(mark);
+        ImageView more = new ImageView(this);
+        more.setImageResource(R.drawable.ic_more);
+        more.setScaleType(ImageView.ScaleType.CENTER);
+        more.setContentDescription(getString(R.string.more));
+        more.setAccessibilityDelegate(Ui.BUTTON);
+        more.setBackground(new RippleDrawable(ColorStateList.valueOf(0x40FFFFFF), null, null));
+        more.setOnClickListener(v -> {
+            PopupMenu m = new PopupMenu(this, more, Gravity.END);
+            m.getMenu().add(R.string.move);
+            m.setOnMenuItemClickListener(i -> {
+                startActivity(new Intent(this, MoveActivity.class));
+                return true;
+            });
+            m.show();
+        });
+        FrameLayout.LayoutParams mp = new FrameLayout.LayoutParams(dp(48), dp(48),
+                Gravity.END | Gravity.CENTER_VERTICAL);
+        mp.setMarginEnd(dp(4));
+        head.addView(more, mp);
         root.addView(head);
         slot = new SlotView(this);
         root.addView(slot, new LinearLayout.LayoutParams(-1, dp(14)));

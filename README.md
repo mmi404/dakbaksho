@@ -12,7 +12,7 @@ Made for the new year: tell the person you'll be next January what you hope to h
 | <img src="docs/write.png" width="200" alt="Writing a letter on ruled paper"> | <img src="docs/arrive.png" width="200" alt="A letter on the lock screen, asking for a name"> | <img src="docs/list.png" width="200" alt="Home screen listing letters that have arrived"> | <img src="docs/read.png" width="200" alt="An opened letter in handwriting"> |
 
 বাংলায়: নিজেকে একটা চিঠি লিখুন, তারিখ ঠিক করুন, খামে ভরে দিন। সেই দিন সকাল ৯টায় চিঠিটা ফোনে হাজির হবে।
-নিজের নাম লিখলেই খুলবে। চিঠি থাকে শুধু আপনার ফোনেই।
+নিজের নাম লিখলেই খুলবে। চিঠি থাকে শুধু আপনার ফোনেই। ফোন বদলালে সব চিঠি নতুন ফোনে নিয়ে যেতে পারবেন।
 
 ## How it works
 
@@ -26,6 +26,7 @@ Made for the new year: tell the person you'll be next January what you hope to h
 
 1. Download [`dakbaksho.apk`](https://github.com/mmi404/dakbaksho/releases/latest/download/dakbaksho.apk) and open it.
 2. Android asks whether to allow installs from your browser or file manager. Allow it.
+   Already have the app? This updates it. Don't uninstall the old one first, or your letters are lost.
 3. Seal your first letter. The app then lists what your phone needs to allow, with a button for each:
 
 | Access | Why |
@@ -39,13 +40,34 @@ Made for the new year: tell the person you'll be next January what you hope to h
 
 If the switch for "Open over other apps" is greyed out, open App info for Dakbaksho, tap ⋮, then *Allow restricted settings*.
 
+## Changing phones
+
+| Choose | Same number | On the way |
+| --- | --- | --- |
+| <img src="docs/move.png" width="200" alt="Two buttons: move to a new phone, get from an old phone"> | <img src="docs/number.png" width="200" alt="An airmail envelope with six digits to compare"> | <img src="docs/fly.png" width="200" alt="Letters flying from the old post box to the new one"> |
+
+You need version 1.3 or newer on both phones. Everything moves: opened letters, letters still sealed for later, and an unfinished draft.
+
+1. Put both phones on the same Wi-Fi, or let the new one join the old one's hotspot. It doesn't need internet.
+2. In the app on each phone, tap **⋮**, then *Change phone*. Choose *Move to a new phone* on the old one and
+   *Get from an old phone* on the new one.
+3. They find each other and show the same six digits. Tap *Yes, same number* on the old phone.
+4. On the new phone, allow what the app lists, so letters can pop up there.
+
+No Wi-Fi? On the old phone choose *Send as a file* and share it with Quick Share, WhatsApp, Drive or anything else.
+Open it on the new phone and type the 12-digit number from the old one.
+
+Letters travel straight from phone to phone, encrypted with a key made for that one move. The file is encrypted with its number.
+Neither goes through our server. See [`Pair.java`](app/src/main/java/app/dakbaksho/Pair.java)
+and [`Bag.java`](app/src/main/java/app/dakbaksho/Bag.java).
+
 ## Good to know
 
 - The app opens clean. A sealed letter stays out of sight until its day, then appears on the home screen.
 - The name is there for the feeling of opening your own letter. It isn't a password, so don't write secrets.
 - The app follows the phone's language, Bangla or English. On Android 13+ you can choose one just for this app
   in its App info, under Language.
-- Letters live only on your phone. **Uninstalling the app or changing phones loses them.**
+- Letters live only on your phone. **Uninstalling the app loses them**, so [move them](#changing-phones) first.
 - If the phone is off at 9, the letter arrives when it's next switched on.
 - After a **Force stop** in Settings, Android holds letters back until you open the app again.
 - The app has no account, no ads and no trackers. It sends two counts, "one more user" and "one more letter",
@@ -63,8 +85,8 @@ Keep that file and the key safe and out of git: updates must be signed with the 
 
 The counter is a small Cloudflare Worker. It also serves the landing page in
 `server/public`, and the totals are public at <https://dakbaksho.mmi404.com/count>.
-Your own builds don't add to them: `countUrl` in `gradle.properties` is empty, and while it is, the app never uses
-the network. To run your own counter, set your domain in `server/wrangler.jsonc`, run `cd server && npx wrangler deploy`,
+Your own builds don't add to them: `countUrl` in `gradle.properties` is empty, and while it is, the app uses
+the network only to move letters to a new phone. To run your own counter, set your domain in `server/wrangler.jsonc`, run `cd server && npx wrangler deploy`,
 and put the address in `countUrl`.
 
 To change the handwriting fonts, edit and run `python tools/fonts.py`.
